@@ -1931,9 +1931,9 @@ html, body { max-width: 100%; overflow-x: hidden; }
     <div class="intro-star">✦</div>
     <h1>Merry<br>Christmas</h1>
     <div class="intro-for" id="introFor"></div>
-    <p>A little something made just for you</p>
+    <p>Something made just for you</p>
     <div class="lock" id="lock">
-      <div class="pass-hint">Enter the 6-digit password</div>
+      <div class="pass-hint">密码是你的生日 (YY-MM-DD)</div>
       <div class="pass-row" id="passRow">
         <div class="pass-box"><span></span></div><div class="pass-box"><span></span></div><div class="pass-box"><span></span></div>
         <div class="pass-box"><span></span></div><div class="pass-box"><span></span></div><div class="pass-box"><span></span></div>
@@ -1954,9 +1954,9 @@ html, body { max-width: 100%; overflow-x: hidden; }
   <!-- CHRISTMAS WORLD -->
   <section>
     <div class="section-heading">
-      <div class="eyebrow">A little moment of magic</div>
+      <div class="eyebrow">A moment of magic</div>
       <h2>A Little Christmas World</h2>
-      <p>Take a little moment and explore.</p>
+      <p>Take a moment and explore.</p>
     </div>
 
     <div class="scene-card">
@@ -2006,7 +2006,7 @@ html, body { max-width: 100%; overflow-x: hidden; }
 
   <!-- CLICK THE STARS -->
   <section class="stars-section">
-    <div class="eyebrow">A little collection of wishes</div>
+    <div class="eyebrow">A collection of wishes</div>
     <h3>Click The Stars</h3>
     <p>There are a few little wishes hidden here for you.</p>
 
@@ -2071,7 +2071,7 @@ html, body { max-width: 100%; overflow-x: hidden; }
 
   <!-- SECRET -->
   <section class="secret-section">
-    <div class="eyebrow">One last little thing</div>
+    <div class="eyebrow">One last thing</div>
     <h3>One Last Surprise</h3>
     <p>There's still something waiting for you.</p>
 
@@ -2085,15 +2085,17 @@ html, body { max-width: 100%; overflow-x: hidden; }
     </div>
 
     <div class="secret-message" id="secretMessage">
-If there’s one thing I hope you never forget…
+嘘……有几句话想偷偷告诉你。
 
-You don’t have to be perfect to be someone’s favourite kind of person.
+你可以不要总是让自己那么累，也不要明明不舒服，还要硬撑吗。
 
-Don’t be so hard on yourself, and don’t forget to appreciate the person you already are.
+如果真的累了，就好好休息；如果身体不舒服，就先照顾好自己，不要总想着把所有事情都处理好才肯停下来！！！
 
-Sometimes, I wish you could see yourself from a different perspective. Maybe then, you’d understand just how special you are.
+还有，记得乖乖吃保健品，不要每次都懒惰哦！你的健康真的很重要。(如果不想吃保健品就去看中医)
 
-Stay exactly who you are. ❤️
+你不需要时时刻刻都那么坚强。有时候，放慢脚步，让自己也被好好照顾，是完全没关系的。
+
+所以，答应我，要多疼爱自己一点，好吗？❤️
     </div>
     <button type="button" class="finale-btn" id="finaleBtn" onclick="startFinale()">✨ One more magic ✨</button>
   </section>
@@ -2138,19 +2140,19 @@ const CONFIG = {
 const OPEN_WHEN = [
   {
     when: "you're tired",
-    message: "Rest isn't giving up. You've been carrying a lot, quietly, and it's okay to put it down for a while. Drink some water, take a slow breath, and be as kind to yourself as you would be to a friend."
+    message: "休息不代表放弃。你一直默默扛着很多事情，现在放下一会儿也没关系。喝点水，慢慢深呼吸，像对待好朋友那样对待自己。"
   },
   {
     when: "you doubt yourself",
-    message: "You are doing better than you think. The people around you notice your effort, your kindness, and the way you keep going. Don't let one hard day rewrite who you are."
+    message: "你做得比自己想的好。你的努力、你的善良、你一直往前走的样子，身边的人都看在眼里。别因为某一天不顺利，就否定了自己。"
   },
   {
     when: "you need a smile",
-    message: "Think of the last time something made you laugh properly. Hold on to that for a second. Now go and do one small thing you enjoy today. You deserve it."
+    message: "想一想上一次让你大笑的事情，让那个画面多停留一下。然后今天去做一件自己喜欢的小事，你值得的。"
   },
   {
     when: "it's a hard day",
-    message: "Hard days pass, even the ones that feel endless. You don't have to be okay right now. Just get through today, try again tomorrow, and know that someone is cheering for you."
+    message: "再难熬的日子也会过去。现在不需要假装没事，先把今天过完，明天再试一次。记得，有人一直在为你加油。"
   }
 ];
 
@@ -2512,13 +2514,13 @@ function burstConfetti(count) {
    ========================================================= */
 
 const treeMessages = [
-  "May your Christmas be filled with little moments of magic.",
-  "I hope you always have something to smile about.",
-  "You deserve all the warmth and happiness in the world.",
-  "May the coming days bring you beautiful surprises.",
-  "Don't forget to take care of yourself too.",
-  "Keep shining in your own little way.",
-  "Here's a little Christmas wish, just for you."
+  "愿你的圣诞节充满一些小小的惊喜和美好，让平凡的日子也变得闪闪发亮。",
+  "希望你每天都有值得开心的事情，也希望你的笑容总能被生活温柔以待.",
+  "你值得拥有这个世界上所有的温暖与美好，所以不要总是对自己那么苛刻，好吗？",
+  "愿你想做的事都顺顺利利，就算慢一点也没关系。",
+  "愿你新的一年，吃到很多好吃的，也去到想去的地方。",
+  "不用和任何人比较，做那个独一无二的你就很好了。",
+  "这是一个只属于你的小小圣诞祝福，希望你收到的不只是礼物，还有满满的快乐和被在乎的感觉。"
 ];
 
 const treeFound = new Set();
@@ -2582,8 +2584,8 @@ function treeFinale() {
   burstConfetti(80);
 
   showPopup(
-    "The Tree Is Glowing",
-    "You found every little decoration, and now the whole tree is lit up. I hope your year ahead glows just as warmly."
+    "圣诞树亮起来了",
+    "你找到了每一处小小的装饰，现在整棵圣诞树都闪耀着温暖的光芒。希望你即将迎来的新一年，也能像这棵圣诞树一样，充满温暖、光亮与美好。❤️"
   );
   checkAllSecrets();
 }
@@ -2607,8 +2609,8 @@ function shakeSnowGlobe() {
   createGlobeSnow();
 
   showPopup(
-    "A Little Snowy Moment",
-    "I hope your days are always filled with warmth, happiness and little moments worth remembering."
+    "一段小小的雪中时光",
+    "雪花慢慢落下的时候，什么都不用想。希望这一刻的你，心里是安静又轻松的。❤️"
   );
 }
 
@@ -2657,14 +2659,14 @@ function createGlobeSnow() {
    ========================================================= */
 
 const wishes = [
-  "I hope you wake up every day with something to look forward to.",
-  "May you always find strength, even on your difficult days.",
-  "I hope you never forget how special you are.",
-  "May life surprise you with beautiful things.",
-  "Remember to give yourself the same kindness you give others.",
-  "I hope your dreams slowly turn into reality.",
-  "May you always be surrounded by people who appreciate you.",
-  "And most importantly, I hope you are happy."
+  "希望你每天醒来的时候，都有一件值得期待的小事。",
+  "愿你即使在不那么顺利的日子里，也始终拥有继续前进的勇气。",
+  "希望你永远不要忘记，你是一个多么特别的人。",
+  "愿你那份认真对待小细节的用心，总有人看见，也懂得感谢。",
+  "愿你温柔对待别人的时候，也能遇到同样温柔对待你的人。",
+  "希望那些藏在你心里的梦想，都能一点一点地变成现实。",
+  "愿你身边总有懂得欣赏你、珍惜你的人。",
+  "最重要的是，希望你一直都能开开心心的。❤️"
 ];
 
 const starGrid = document.getElementById('starGrid');
@@ -2758,8 +2760,8 @@ function starsFinale() {
   // 4) a closing message (waits if another popup is open)
   setTimeout(() => {
     const message = () => showPopup(
-      "All Wishes Found",
-      "You found all eight little wishes, and together they became one bright star. I hope every single one comes true for you. There's a secret ninth wish waiting just below."
+      "八个愿望，全部收集完成",
+      "你找到了全部八个小小的心愿，它们汇聚在一起，化作了一颗闪闪发光的星星。希望这八个愿望，都能在未来的某一天，一一为你实现。"
     );
     if (document.getElementById('popup').classList.contains('show')) afterPopup.push(message);
     else message();
@@ -2797,23 +2799,19 @@ function checkAllSecrets() {
 
 const letterContent = `Merry Christmas! 🎄❤️
 
-Sometimes, life surprises us by bringing certain people into our lives, and I’m genuinely grateful that I got the chance to meet you.
+有时候，生活总会在不经意间，把一些人带进我们的生命里。而我真的很庆幸，自己有机会认识你。
 
-I know you’re someone who always wants to do everything perfectly. You put so much effort into even the smallest things, and sometimes I wonder if you realise how hard you can be on yourself.
+我知道你是一个什么事都希望做到最好的人，就连一些小细节，你也总是认真对待。有时候，我在想，你是不是对自己太严格了一点呢？
 
-But I hope you remember that you don’t always have to be perfect. It’s okay to make mistakes, slow down, and take a break when things get overwhelming. You deserve the same kindness and patience that you so often give to others.
+但我希望你记得，你不需要事事都做到完美。偶尔犯错也没关系，累了就好好休息一下，遇到不顺心的事，也不要总是逼自己硬撑。
 
-I hope this Christmas brings you little moments of happiness, genuine smiles, and gentle reminders that you’re already wonderful just the way you are.
+希望这个圣诞节能带给你一些小小的快乐、发自内心的笑容，也让你记得，其实现在的你已经很好了，不需要刻意改变什么，你本来就值得被珍惜。
 
-If there’s one thing I wish for you, it’s that life will always be a little kinder to you, especially on the days when you’re being too hard on yourself.
+真的很开心能够与你相遇，希望你继续保持笑容，继续勇敢，继续做你自己。
 
-I’m really glad our paths crossed. Keep smiling, keep being brave, and never lose the little things that make you who you are.
+希望你的圣诞节能像你一样可爱、美好，充满值得开心的小事。
 
-Keep being yourself, and don’t forget to enjoy the little moments along the way.
-
-Wishing you a Christmas as lovely and wonderful as you are.
-
-Merry Christmas, and here’s to more beautiful moments ahead. ❤️
+圣诞快乐！也希望未来的日子里，我们还能一起拥有更多美好的回忆。❤️
 
 Enjoy your Christmas!`;
 
