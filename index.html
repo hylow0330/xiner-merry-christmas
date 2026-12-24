@@ -1911,6 +1911,38 @@ button {
 .vortex-item.msg{white-space:pre-line;font-family:'Cormorant Garamond',Georgia,serif;font-size:clamp(17px,2.5vw,23px);line-height:1.5;color:#6f4f42;text-shadow:0 0 14px rgba(255,255,255,.9),0 0 3px rgba(255,255,255,.8)}
 html, body { max-width: 100%; overflow-x: hidden; }
 @supports (overflow: clip) { html, body { overflow-x: clip; } }
+#envelope{animation:envFloat 2.6s ease-in-out infinite}
+@keyframes envFloat{50%{transform:translateY(-10px) rotate(-2deg)}}
+.fly-layer{position:fixed;inset:0;z-index:150;display:grid;place-items:center;padding:20px;background:rgba(40,28,30,.6)}
+.fly-layer>*{grid-area:1/1}
+.fly-layer .envelope-wrap{margin:0;transition:opacity .5s}
+.fly-layer .envelope-wrap.gone{opacity:0;pointer-events:none}
+.fly-paper{width:min(480px,100%);max-height:82vh;overflow-y:auto;padding:28px 24px;border-radius:14px;background:#fff8e9;color:#796354;font:20px/1.7 'Cormorant Garamond',serif;white-space:pre-line;text-align:center;box-shadow:0 20px 50px rgba(0,0,0,.35);opacity:0;visibility:hidden;transform:perspective(900px) rotateX(-90deg) scale(.5);transform-origin:top center;transition:transform .9s cubic-bezier(.2,.8,.2,1),opacity .5s}
+.fly-paper.show{opacity:1;visibility:visible;transform:none}
+.count{margin:8px 0 12px;font:600 28px/1.3 'Cormorant Garamond',Georgia,serif;color:#8f4a4b;font-variant-numeric:tabular-nums}
+.xmas-show{position:fixed;inset:0;z-index:300;overflow:hidden;background:linear-gradient(#0d1b3d,#2c4a7c 70%,#8fb0d6)}
+.xmas-show i{position:absolute;top:-20px;border-radius:50%;background:#fff;animation:snowDrop linear infinite}
+@keyframes snowDrop{to{transform:translate(40px,108vh)}}
+.moon{position:absolute;top:10%;right:12%;width:80px;height:80px;border-radius:50%;background:#fff4c9;box-shadow:0 0 50px #fff4c9}
+.santa{position:absolute;top:32%;left:0;width:min(92vw,560px)}
+.santa svg{display:block;width:100%;overflow:visible;filter:drop-shadow(0 0 10px rgba(255,235,170,.5))}
+.leg{transform-box:fill-box;transform-origin:top;animation:run .5s ease-in-out infinite alternate}
+.leg.b{animation-delay:-.5s}
+@keyframes run{from{transform:rotate(28deg)}to{transform:rotate(-28deg)}}
+.wave{transform-box:fill-box;transform-origin:100% 100%;animation:wave .45s ease-in-out infinite alternate}
+@keyframes wave{to{transform:rotate(22deg)}}
+.ho{position:absolute;bottom:22%;left:0;right:0;padding:0 16px;text-align:center;color:#fff;font:600 clamp(20px,6vw,32px) 'Cormorant Garamond',Georgia,serif}
+.whiteout{position:absolute;inset:0;background:#fff;opacity:0}
+.cake{display:none;text-align:center;margin:24px auto}
+.cake.show{display:block;animation:cakeIn .8s ease-out}
+@keyframes cakeIn{from{opacity:0;transform:translateY(20px)}}
+.cake video{display:none;width:min(100%,320px);aspect-ratio:9/16;margin:14px auto 0;border-radius:18px;background:#000;box-shadow:0 14px 34px rgba(80,40,40,.3)}
+.cake.playing video{display:block}
+.cake.playing #cakeOpen{display:none}
+.cake-note{display:none;margin:14px auto 0;padding:0 16px;font:600 22px/1.6 'Cormorant Garamond',Georgia,serif;color:#8f4a4b}
+.cake.playing .cake-note{display:block;animation:cakeIn 1s ease-out}
+.sky.swirling h2{opacity:0}
+.vortex-item.msg{text-shadow:none}
 </style>
 </head>
 
@@ -1933,11 +1965,11 @@ html, body { max-width: 100%; overflow-x: hidden; }
     <div class="intro-for" id="introFor"></div>
     <p>Something made just for you</p>
     <div class="lock" id="lock">
-      <div class="pass-hint">密码是你的生日 (YY-MM-DD)</div>
+      <div class="pass-hint">密码是你的生日 (MM-DD)</div>
+      <div class="count" id="count"></div>
       <div class="pass-row" id="passRow">
-        <div class="pass-box"><span></span></div><div class="pass-box"><span></span></div><div class="pass-box"><span></span></div>
-        <div class="pass-box"><span></span></div><div class="pass-box"><span></span></div><div class="pass-box"><span></span></div>
-        <input id="passInput" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="6" autocomplete="off" aria-label="Password">
+        <div class="pass-box"><span></span></div><div class="pass-box"><span></span></div><div class="pass-box"><span></span></div><div class="pass-box"><span></span></div>
+        <input id="passInput" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="4" autocomplete="off" aria-label="Password">
       </div>
       <div class="lock-msg" id="lockMsg" role="alert"></div>
     </div>
@@ -2004,23 +2036,6 @@ html, body { max-width: 100%; overflow-x: hidden; }
     </div>
   </section>
 
-  <!-- CLICK THE STARS -->
-  <section class="stars-section">
-    <div class="eyebrow">A collection of wishes</div>
-    <h3>Click The Stars</h3>
-    <p>There are a few little wishes hidden here for you.</p>
-
-    <div class="star-grid" id="starGrid">
-      <div class="mega-flash" id="megaFlash"></div>
-      <div class="mega-star" id="megaStar" onclick="showPopup('Wish Number Nine', 'I hope that next year, when you look back at this little Christmas, it makes you smile.')">
-        <div class="rays"></div>
-        <span class="core">★</span>
-      </div>
-    </div>
-    <div class="progress-text" id="progressText">0 / 8 WISHES DISCOVERED</div>
-    <div class="star-secret" id="starSecret"><span>WISH NUMBER NINE · THE SECRET ONE</span>I hope that next year, when you look back at this little Christmas, it makes you smile.</div>
-  </section>
-
   <!-- OPEN WHEN -->
   <section class="openwhen-section">
     <div class="section-heading">
@@ -2085,17 +2100,59 @@ html, body { max-width: 100%; overflow-x: hidden; }
     </div>
 
     <div class="secret-message" id="secretMessage">
-嘘……有几句话想偷偷告诉你。
+💌 A Little Secret Message, Just for You
 
-你可以不要总是让自己那么累，也不要明明不舒服，还要硬撑吗。
+其实，有些话我一直放在心里，只是不知道该怎么开口。🤍
 
-如果真的累了，就好好休息；如果身体不舒服，就先照顾好自己，不要总想着把所有事情都处理好才肯停下来！！！
+你知道吗？每次听到你说「我们只是同事」的时候，我的心里其实都会有一点难过，就像被轻轻刺了一下，多少还是会有一点失落。🥺
 
-还有，记得乖乖吃保健品，不要每次都懒惰哦！你的健康真的很重要。(如果不想吃保健品就去看中医！！！)
+不过，我也明白你有自己的顾虑，也有自己的节奏。
 
-你不需要时时刻刻都那么坚强。有时候，放慢脚步，让自己也被好好照顾，是完全没关系的。
+你之前跟我讲过你在中学和大学时的一些的经历。其实，我也明白，你说得没错，我不是你，也没有经历过你当时所经历的一切，所以我也无法真正体会你那时候的心情。
 
-所以，答应我，要多疼爱自己一点，好吗？❤️
+我不会假装自己完全明白你的感受，也不会轻易评价你为什么会对别人有所防备。
+
+但我想，或许正是因为过去的一些经历，让你渐渐学会保护自己，也让你在面对人与人之间的关系时，多了一份谨慎。
+
+虽然我无法感同身受，但我愿意尊重你的感受，也愿意慢慢认识那个有着自己故事的你。❤️
+
+其实，你之前跟我讲过，在全部同事当中，你对我的防备心是最少的。
+
+说真的，听到你这样讲的时候，我心里是有一点开心的。因为我知道，要让一个原本习惯保护自己的人慢慢放下戒心，并不是一件容易的事。🥰
+
+我很珍惜你愿意让我看见你比较真实的一面，也很珍惜你愿意跟我分享生活中的点点滴滴。对我来说，这不是理所当然的事，而是一份值得好好珍惜的信任。
+
+我不敢说自己一定能成为一个让你完全没有防备的人，但我希望，在往后的相处里，你可以自在地做自己，不需要刻意隐藏什么，也不需要勉强自己。
+
+其实，能够慢慢认识你、了解你的另一面，对我来说已经是一件很特别的事。也正因为这样，我有时候会想，在 TMT 认识你，到底是一件幸运，还是不幸运的事呢？🤔
+
+幸运的是，因为 TMT，我有机会认识你，遇见一个让我想要好好珍惜的人。
+
+但如果要说不幸运，大概就是我们偏偏是在这里，以同事的身份认识彼此。
+
+不过，后来我发现，比起纠结这件事究竟幸运还是不幸运，我更庆幸的是，至少我们有机会认识彼此，也在这段日子里留下了一些属于我们的回忆。✨
+
+其实，认识你之后，我才慢慢学会了一件事：不要总是把心里的话藏起来，也不要什么事情都习惯自己默默收着。有些感受，如果一直不说出来，或许最后就会变成来不及表达的遗憾。
+
+所以，这一次，我想勇敢一点，把这些藏在心里的话写给你。❤️
+
+我不知道未来会是什么样子，也不知道你会如何看待我的这份心意。但我希望你知道，我对你的心意和在乎都是真诚的。
+
+我也希望，在接下来的日子里，我们还能一起创造更多值得记住的小回忆。也许是一些平凡的日常、无聊的斗嘴，或是那些不经意间让人笑出来的小瞬间。🤭
+
+很多时候，真正值得珍惜的回忆，不一定是什么特别盛大的事情，而是那些当下觉得平凡，后来想起来却会忍不住微笑的瞬间。🌙
+
+如果有一天你回想起这段日子，希望你会记得，曾经有一个人，真的很庆幸能够认识你，也一直很珍惜与你相处的每一个小瞬间。
+
+谢谢你出现在我的生活里。❤️
+
+P.S. Keep that beautiful smile of yours. 😊
+    </div>
+    <div class="cake" id="cakeCard">
+      <p>还有一样东西要给你 🎂</p>
+      <button type="button" class="popup-close" id="cakeOpen" onclick="playCake()">打开看看</button>
+      <div class="cake-note">还记得这个蛋糕吗？你讲很美的。<br>变给你啦~~~，圣诞节快乐 🎄</div>
+      <video id="cakeVideo" src="xe-xmas.MP4" muted playsinline controls preload="metadata"></video>
     </div>
     <button type="button" class="finale-btn" id="finaleBtn" onclick="startFinale()">✨ One more magic ✨</button>
   </section>
@@ -2336,7 +2393,9 @@ document.addEventListener('visibilitychange', () => {
    ========================================================= */
 
 let unlocked = false, musicStarted = false;
-const PASSWORD = '040530';
+const PASSWORD = '0530';
+const OPEN_AT = new Date('2026-12-25T00:00:00+08:00').getTime();
+const WAIT_LINES = ['耐心一点 🤍', 'Patience is key ✨', '还没到时间啦～', '再等一下下 🎄', '圣诞老人还在路上 🛷', '偷看是不可以的 👀', '好东西值得等一等 🎁'];
 
 (function setupLock() {
   const input = document.getElementById('passInput');
@@ -2344,12 +2403,27 @@ const PASSWORD = '040530';
   const boxes = Array.from(row.querySelectorAll('.pass-box'));
   const msg = document.getElementById('lockMsg');
   let busy = false;
+  let lastLine = '';
+
+  const count = document.getElementById('count');
+  (function tick() {
+    const left = Math.ceil((OPEN_AT - Date.now()) / 1000);
+    if (left <= 0) {
+      count.textContent = '时间到了，可以打开啦 🎄';
+      msg.textContent = '';
+      return;
+    }
+    const two = n => String(n).padStart(2, '0');
+    const d = Math.floor(left / 86400);
+    count.textContent = (d ? d + '天 ' : '') + two(Math.floor(left / 3600) % 24) + ':' + two(Math.floor(left / 60) % 60) + ':' + two(left % 60);
+    setTimeout(tick, 500);
+  })();
 
   function render() {
     const v = input.value;
     boxes.forEach((b, n) => {
       b.firstChild.textContent = v[n] || '';
-      b.classList.toggle('active', n === Math.min(v.length, 5) && !busy);
+      b.classList.toggle('active', n === Math.min(v.length, 3) && !busy);
     });
   }
   render();
@@ -2361,15 +2435,27 @@ const PASSWORD = '040530';
   input.addEventListener('focus', render);
   input.addEventListener('input', () => {
     if (busy) return;
-    input.value = input.value.replace(/\D/g, '').slice(0, 6);
+    input.value = input.value.replace(/\D/g, '').slice(0, 4);
     msg.textContent = '';
     render();
-    if (input.value.length === 6) setTimeout(check, 350);
+    if (input.value.length === 4) setTimeout(check, 350);
   });
 
   function check() {
     if (busy) return;
     busy = true;
+    if (Date.now() < OPEN_AT) {
+      const pool = WAIT_LINES.filter(t => t !== lastLine);
+      lastLine = pool[Math.floor(Math.random() * pool.length)];
+      msg.textContent = lastLine;
+      msg.animate([{ transform: 'translateY(12px) scale(.6)', opacity: 0 }, { transform: 'translateY(-4px) scale(1.25)', opacity: 1 }, { transform: 'none', opacity: 1 }], { duration: 600, easing: 'ease-out' });
+      row.classList.add('shake');
+      setTimeout(() => {
+        row.classList.remove('shake');
+        input.value = ''; busy = false; render();
+      }, 650);
+      return;
+    }
     if (input.value !== PASSWORD) {
       boxes.forEach(b => b.classList.add('bad'));
       row.classList.add('shake');
@@ -2384,56 +2470,88 @@ const PASSWORD = '040530';
     unlock();
   }
 
+  window.resetLock = () => {
+    unlocked = false; busy = false;
+    input.disabled = false; input.value = '';
+    msg.textContent = '';
+    row.classList.remove('shake');
+    boxes.forEach(b => {
+      b.classList.remove('ok', 'bad');
+      b.firstChild.getAnimations().forEach(a => a.cancel());
+    });
+    render();
+  };
+
   function unlock() {
     unlocked = true;
     input.blur(); input.disabled = true;
     boxes.forEach(b => { b.classList.remove('active'); b.classList.add('ok'); });
 
-    // digits float up and dissolve, with little stars
+    // digits slowly fade away
     boxes.forEach((b, n) => {
-      const d = b.firstChild;
-      d.animate([{ transform: 'translateY(0) scale(1)', opacity: 1 },
-                 { transform: 'translateY(-40px) scale(1.3)', opacity: 0 }],
-                { duration: 1000, delay: 300 + n * 110, easing: 'ease-in', fill: 'forwards' });
-      const r = b.getBoundingClientRect(), rr = row.getBoundingClientRect();
-      for (let k = 0; k < 5; k++) {
-        const sp = document.createElement('span');
-        sp.className = 'spark'; sp.textContent = '✦';
-        sp.style.left = (r.left - rr.left + r.width / 2) + 'px';
-        sp.style.top = (r.top - rr.top + r.height / 2) + 'px';
-        row.appendChild(sp);
-        const ang = Math.random() * Math.PI * 2, dist = 30 + Math.random() * 40;
-        sp.animate([{ transform: 'translate(-50%,-50%) scale(.3)', opacity: 0 },
-                    { transform: 'translate(-50%,-50%) scale(1.1)', opacity: 1, offset: .3 },
-                    { transform: 'translate(calc(-50% + ' + Math.cos(ang) * dist + 'px),calc(-50% + ' + Math.sin(ang) * dist + 'px)) scale(.2)', opacity: 0 }],
-                   { duration: 1100, delay: 300 + n * 110 + k * 60, easing: 'ease-out', fill: 'both' })
-          .onfinish = () => sp.remove();
-      }
+      b.firstChild.animate([{ opacity: 1, filter: 'blur(0)', transform: 'none' },
+                            { opacity: 0, filter: 'blur(8px)', transform: 'translateY(-18px)' }],
+                           { duration: 1400, delay: 300 + n * 220, fill: 'forwards' });
     });
-    document.getElementById('lockMsg').textContent = '';
+    msg.textContent = '';
 
-    // a warm light opens up and carries her to the other side
-    const card = document.getElementById('introCard');
-    setTimeout(() => card.animate(
-      [{ transform: 'scale(1)', opacity: 1 }, { transform: 'scale(1.06)', opacity: 0 }],
-      { duration: 900, easing: 'ease-in', fill: 'forwards' }), 1300);
-    const portal = document.createElement('div');
-    portal.className = 'portal';
-    document.body.appendChild(portal);
-    setTimeout(() => {
-      portal.animate([{ clipPath: 'circle(0% at 50% 50%)' }, { clipPath: 'circle(150% at 50% 50%)' }],
-                     { duration: 1000, easing: 'cubic-bezier(.5,0,.3,1)', fill: 'forwards' });
-    }, 1500);
-    setTimeout(() => {
-      card.getAnimations().forEach(x => x.cancel());
-      document.getElementById('lock').style.display = 'none';
-      document.getElementById('introCard').classList.remove('locked');
-      enterMain();
-      portal.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 900, easing: 'ease-out', fill: 'forwards' })
-        .onfinish = () => portal.remove();
-    }, 2600);
+    setTimeout(snowShow, 2800);
   }
 })();
+
+const SANTA_SVG = '<svg viewBox="0 -10 540 190" aria-hidden="true"><path d="M165 118Q260 140 300 108T430 104" stroke="#ffd15c" stroke-width="3" fill="none"/><g transform="translate(285 62)"><path class="leg a" d="M18 58l-3 20 4 16" stroke="#6b432b" stroke-width="6" fill="none" stroke-linecap="round"/><path class="leg b" d="M30 58l-3 20 4 16" stroke="#6b432b" stroke-width="6" fill="none" stroke-linecap="round"/><path class="leg a" d="M58 58l-3 20 4 16" stroke="#6b432b" stroke-width="6" fill="none" stroke-linecap="round"/><path class="leg b" d="M70 58l-3 20 4 16" stroke="#6b432b" stroke-width="6" fill="none" stroke-linecap="round"/><ellipse cx="44" cy="50" rx="36" ry="17" fill="#a56c43"/><ellipse cx="46" cy="58" rx="24" ry="8" fill="#d9b08a"/><path d="M10 42l-10-8 14-1z" fill="#d9b08a"/><path d="M66 46L80 18l14 8-14 30z" fill="#a56c43"/><ellipse cx="93" cy="22" rx="17" ry="12" fill="#a56c43"/><ellipse cx="82" cy="10" rx="4" ry="10" transform="rotate(-40 82 10)" fill="#8a5735"/><path d="M88 12C84-6 74-8 70-16M82-4l-10 2M94 11c2-16 12-20 14-30M100-6l11-3" stroke="#e8cfa0" stroke-width="4" fill="none" stroke-linecap="round"/><circle cx="96" cy="19" r="2.5" fill="#2b1a12"/><circle cx="109" cy="24" r="4" fill="#4a2c1d"/><path d="M68 40l14 9" stroke="#c6303a" stroke-width="5"/><circle cx="76" cy="50" r="4" fill="#ffd15c"/></g><g transform="translate(420 48)"><path class="leg a" d="M18 58l-3 20 4 16" stroke="#6b432b" stroke-width="6" fill="none" stroke-linecap="round"/><path class="leg b" d="M30 58l-3 20 4 16" stroke="#6b432b" stroke-width="6" fill="none" stroke-linecap="round"/><path class="leg a" d="M58 58l-3 20 4 16" stroke="#6b432b" stroke-width="6" fill="none" stroke-linecap="round"/><path class="leg b" d="M70 58l-3 20 4 16" stroke="#6b432b" stroke-width="6" fill="none" stroke-linecap="round"/><ellipse cx="44" cy="50" rx="36" ry="17" fill="#a56c43"/><ellipse cx="46" cy="58" rx="24" ry="8" fill="#d9b08a"/><path d="M10 42l-10-8 14-1z" fill="#d9b08a"/><path d="M66 46L80 18l14 8-14 30z" fill="#a56c43"/><ellipse cx="93" cy="22" rx="17" ry="12" fill="#a56c43"/><ellipse cx="82" cy="10" rx="4" ry="10" transform="rotate(-40 82 10)" fill="#8a5735"/><path d="M88 12C84-6 74-8 70-16M82-4l-10 2M94 11c2-16 12-20 14-30M100-6l11-3" stroke="#e8cfa0" stroke-width="4" fill="none" stroke-linecap="round"/><circle cx="96" cy="19" r="2.5" fill="#2b1a12"/><circle cx="109" cy="24" r="6" fill="#ff3b30"/><path d="M68 40l14 9" stroke="#c6303a" stroke-width="5"/><circle cx="76" cy="50" r="4" fill="#ffd15c"/></g><path d="M30 105C0 70 25 38 55 48l8-16 14 14c30 8 34 45 14 62z" fill="#8c6239"/><path d="M50 46l26 4" stroke="#ffd15c" stroke-width="5"/><rect x="42" y="30" width="20" height="18" fill="#3f8f5f" transform="rotate(-15 52 39)"/><path d="M82 112c-4-44 16-60 40-58s36 24 32 58z" fill="#d7323c"/><path d="M118 58v54" stroke="#fff" stroke-width="7"/><g class="wave"><path d="M106 72L76 46" stroke="#d7323c" stroke-width="15" stroke-linecap="round"/><circle cx="72" cy="42" r="10" fill="#2f6b47"/></g><path d="M132 76l30 20" stroke="#d7323c" stroke-width="14" stroke-linecap="round"/><circle cx="166" cy="99" r="8" fill="#2f6b47"/><circle cx="124" cy="42" r="19" fill="#f5c6a5"/><path d="M104 44c0 36 40 40 42 2-10 10-30 10-42-2z" fill="#fff"/><path d="M118 47q8-7 14 0 8-7 13 0-7 7-13 2-7 6-14-2z" fill="#f1f1f1"/><circle cx="133" cy="38" r="2.5" fill="#2b1a12"/><circle cx="141" cy="44" r="4.5" fill="#e8847a"/><path d="M104 30C108 2 134 0 142 24 120 12 100 16 88 36z" fill="#d7323c"/><path d="M102 31q22-12 42-3" stroke="#fff" stroke-width="9" fill="none" stroke-linecap="round"/><circle cx="88" cy="37" r="8" fill="#fff"/><path d="M22 92q10 16 40 12h98q6-24 26-22-2 58-42 62H62Q28 140 22 92z" fill="#a8212d" stroke="#ffd15c" stroke-width="5"/><path d="M58 144v14M142 144v14M30 158h142q26 0 24-24" stroke="#ffd15c" stroke-width="6" fill="none" stroke-linecap="round"/></svg>';
+
+function playCake() {
+  const card = document.getElementById('cakeCard');
+  const video = document.getElementById('cakeVideo');
+  const done = () => document.getElementById('finaleBtn').classList.add('show');
+  card.classList.add('playing');
+  video.muted = true;
+  video.onvolumechange = () => { if (!video.muted) video.muted = true; };
+  if (!musicWanted) setMusic(true);
+  video.onended = done;
+  video.onerror = () => { card.querySelector('p').textContent = '影片暂时打不开 🥺'; done(); };
+  if (video.error) video.onerror();
+  video.play().catch(() => {});
+}
+
+function resetCake() {
+  const video = document.getElementById('cakeVideo');
+  video.pause();
+  video.currentTime = 0;
+  document.getElementById('cakeCard').classList.remove('show', 'playing');
+}
+
+function snowShow() {
+  const show = document.createElement('div');
+  show.className = 'xmas-show';
+  let flakes = '';
+  for (let i = 0; i < 140; i++) {
+    const size = 3 + Math.random() * 11;
+    flakes += `<i style="left:${Math.random() * 110 - 5}%;width:${size}px;height:${size}px;animation-duration:${2 + Math.random() * 3}s;animation-delay:${-Math.random() * 5}s;opacity:${.5 + Math.random() * .5}"></i>`;
+  }
+  show.innerHTML = '<div class="moon"></div><div class="santa">' + SANTA_SVG + '</div><div class="ho">Ho Ho Ho! Merry Christmas 🎄</div>' + flakes + '<div class="whiteout"></div>';
+  document.body.appendChild(show);
+  const fade = (el, from, to, ms, delay) =>
+    el.animate([{ opacity: from }, { opacity: to }], { duration: ms, delay: delay || 0, fill: 'both' });
+  fade(show, 0, 1, 900);
+  fade(show.querySelector('.ho'), 0, 1, 600, 2300);
+  show.querySelector('.santa').animate([
+    { transform: 'translate(-105%, 60px) rotate(-8deg) scale(.7)' },
+    { transform: 'translate(calc(50vw - 50%), -10px) rotate(-3deg) scale(1)', offset: .45 },
+    { transform: 'translate(calc(50vw - 50%), 10px) rotate(2deg) scale(1.03)', offset: .65 },
+    { transform: 'translate(105vw, -130px) rotate(-12deg) scale(.8)' }
+  ], { duration: 5200, delay: 500, easing: 'ease-in-out', fill: 'both' }).onfinish = () => {
+    const white = show.querySelector('.whiteout');
+    fade(white, 0, 1, 1100).onfinish = () => {
+      enterMain();
+      show.querySelectorAll('.moon,.santa,.ho').forEach(el => el.remove());
+      show.style.background = 'transparent';
+      fade(white, 1, 0, 1400);
+      fade(show, 1, 0, 1200, 1400).onfinish = () => show.remove();
+    };
+  };
+}
 
 function openSurprise() {
   if (!unlocked) { document.getElementById('passInput').focus(); return; }
@@ -2518,14 +2636,13 @@ const treeMessages = [
   "希望你每天都有值得开心的事情，也希望你的笑容总能被生活温柔以待.",
   "你值得拥有这个世界上所有的温暖与美好，所以不要总是对自己那么苛刻，好吗？",
   "希望你想做的事都顺顺利利，就算慢一点也没关系。",
-  "希望你新的一年，吃到很多好吃的，也去到想去的地方。",
-  "不用和任何人比较，做那个独一无二的你就很好了。",
+  "还有啊 我也退一步了啦 25号给你去跟朋友庆祝，你可以答应我去看中医吗！！！",
+  "你不要每次讲没事 没事 结果在那边晕啊 头痛啊，真的不舒服的时候就停了 不要做先休息一下 okayyyyy?",
   "这是一个只属于你的小小圣诞祝福，希望你收到的不只是礼物，还有满满的快乐和被在乎的感觉。"
 ];
 
 const treeFound = new Set();
 let treeDone = false;
-let starsDone = false;
 
 function updateTreeProgress() {
   document.getElementById('treeProgress').textContent =
@@ -2669,125 +2786,9 @@ const wishes = [
   "最重要的是，希望你一直都能开开心心的。❤️"
 ];
 
-const starGrid = document.getElementById('starGrid');
-
-// hand-placed so the stars look scattered, not lined up
-const starSpots = [
-  { x: 9,  y: 40, s: 1.05, r: -10, d: 5.4, l: -0.4 },
-  { x: 24, y: 78, s: 0.90, r: 12,  d: 6.2, l: -1.5 },
-  { x: 37, y: 20, s: 1.10, r: 6,   d: 5.8, l: -2.2 },
-  { x: 50, y: 62, s: 0.95, r: -14, d: 6.6, l: -0.9 },
-  { x: 63, y: 24, s: 0.90, r: 10,  d: 5.1, l: -3.0 },
-  { x: 77, y: 76, s: 1.10, r: -6,  d: 6.0, l: -1.1 },
-  { x: 90, y: 38, s: 1.00, r: 14,  d: 5.6, l: -2.6 },
-  { x: 16, y: 11, s: 0.95, r: -4,  d: 6.4, l: -1.9 }
-];
-const foundWishes = new Set();
-
-wishes.forEach((wish, index) => {
-  const star = document.createElement('button');
-  star.className = 'wish-star';
-  const sp = starSpots[index % starSpots.length];
-  star.style.setProperty('--x', sp.x + '%');
-  star.style.setProperty('--y', sp.y + '%');
-  star.style.setProperty('--sc', sp.s);
-  star.style.setProperty('--rt', sp.r + 'deg');
-  star.style.setProperty('--dur', sp.d + 's');
-  star.style.setProperty('--dl', sp.l + 's');
-  star.innerHTML = '★';
-  star.setAttribute('aria-label', 'Discover a wish');
-  star.addEventListener('click', () => revealWish(index, star));
-  starGrid.appendChild(star);
-});
-
-function revealWish(index, star) {
-  if (foundWishes.has(index)) {
-    showPopup("A Little Wish", wishes[index]);
-    return;
-  }
-
-  foundWishes.add(index);
-  star.classList.add('found');
-
-  document.getElementById('progressText').textContent =
-    foundWishes.size + " / 8 WISHES DISCOVERED";
-
-  showPopup("A Wish Just For You", wishes[index]);
-
-  if (foundWishes.size === wishes.length) {
-    afterPopup.push(starsFinale);
-  }
-}
-
-function starsFinale() {
-  const grid = document.getElementById('starGrid');
-  const stars = Array.from(grid.querySelectorAll('.wish-star'));
-
-  grid.scrollIntoView({ behavior: 'smooth', block: 'center' });
-
-  // 1) every star flies to the centre of the field, one after another
-  const g = grid.getBoundingClientRect();
-  const cx = g.left + g.width / 2;
-  const cy = g.top + g.height / 2;
-
-  stars.forEach((star, i) => {
-    const r = star.getBoundingClientRect();
-    star.style.setProperty('--mx', (cx - (r.left + r.width / 2)) + 'px');
-    star.style.setProperty('--my', (cy - (r.top + r.height / 2)) + 'px');
-    star.style.setProperty('--md', (i * 0.09) + 's');
-    star.classList.add('merging');
-  });
-
-  const mergeMs = (stars.length - 1) * 90 + 1200;
-
-  // 2) flash, sparkles, confetti — and one big star blooms
-  setTimeout(() => {
-    starsDone = true;
-    document.getElementById('megaFlash').classList.add('go');
-    document.getElementById('megaStar').classList.add('show');
-    spawnSparks(grid);
-    burstConfetti(90);
-    document.getElementById('progressText').textContent =
-      "ALL 8 WISHES BECAME ONE STAR ✦";
-    checkAllSecrets();
-  }, mergeMs - 100);
-
-  // 3) the secret ninth wish appears
-  setTimeout(() => {
-    document.getElementById('starSecret').classList.add('show');
-  }, mergeMs + 900);
-
-  // 4) a closing message (waits if another popup is open)
-  setTimeout(() => {
-    const message = () => showPopup(
-      "八个愿望，全部收集完成",
-      "你找到了全部八个小小的心愿，它们汇聚在一起，变成了一颗闪闪发光的星星。希望这八个愿望，都能在未来的某一天，一一为你实现。"
-    );
-    if (document.getElementById('popup').classList.contains('show')) afterPopup.push(message);
-    else message();
-  }, mergeMs + 2600);
-}
-
-function spawnSparks(grid) {
-  for (let i = 0; i < 14; i++) {
-    const sp = document.createElement('span');
-    sp.className = 'mega-spark';
-    sp.textContent = '✦';
-
-    const angle = (Math.PI * 2 * i) / 14 + Math.random() * 0.4;
-    const dist = 70 + Math.random() * 70;
-    sp.style.setProperty('--dx', Math.cos(angle) * dist + 'px');
-    sp.style.setProperty('--dy', Math.sin(angle) * dist + 'px');
-    sp.style.animationDelay = Math.random() * 0.2 + 's';
-
-    grid.appendChild(sp);
-    setTimeout(() => sp.remove(), 1900);
-  }
-}
-
 /* found both the tree and the stars */
 function checkAllSecrets() {
-  if (treeDone && starsDone) {
+  if (treeDone) {
     document.getElementById('footerNote').textContent =
       "✦ YOU FOUND EVERY LITTLE SECRET ✦";
   }
@@ -2889,23 +2890,68 @@ letterObserver.observe(document.getElementById('letterSection'));
 let envelopeOpened = false;
 
 function openEnvelope() {
-  if (envelopeOpened) return;
-  envelopeOpened = true;
-
-  document.getElementById('envelope').classList.add('opened');
-
-  setTimeout(() => {
-    const message = document.getElementById('secretMessage');
-    message.classList.add('show');
-    document.getElementById('finaleBtn').classList.add('show');
-
+  if (document.querySelector('.fly-layer')) return;
+  const env = document.getElementById('envelope');
+  const from = env.getBoundingClientRect();
+  const layer = document.createElement('div');
+  layer.className = 'fly-layer';
+  const fly = env.cloneNode(true);
+  fly.removeAttribute('id'); fly.removeAttribute('onclick');
+  fly.classList.remove('opened');
+  const paper = document.createElement('div');
+  paper.className = 'fly-paper';
+  const text = document.createElement('div');
+  text.textContent = document.getElementById('secretMessage').textContent.trim();
+  const btn = document.createElement('button');
+  btn.className = 'popup-close'; btn.textContent = 'CLOSE';
+  btn.onclick = () => {
+    btn.disabled = true;
+    paper.classList.remove('show');
+    fly.classList.remove('gone');
+    setTimeout(() => fly.classList.remove('opened'), 500);
     setTimeout(() => {
-      message.scrollIntoView({
-        behavior: 'smooth',
-        block: 'center'
-      });
-    }, 150);
-  }, 850);
+      const home = env.getBoundingClientRect(), now = fly.getBoundingClientRect();
+      const x = home.left + home.width / 2 - (now.left + now.width / 2);
+      const y = home.top + home.height / 2 - (now.top + now.height / 2);
+      layer.style.transition = 'background 1.2s'; layer.style.background = 'transparent';
+      fly.animate([
+        { transform: 'translate(0, 0) rotate(0) scale(1.1)' },
+        { transform: `translate(${x * .5 + 50}px, ${y * .5 - 80}px) rotate(14deg) scale(.9)`, offset: .5 },
+        { transform: `translate(${x}px, ${y}px) rotate(0) scale(1)` }
+      ], { duration: 1200, easing: 'ease-in-out', fill: 'forwards' }).onfinish = () => {
+        closeLetter();
+        const card = document.getElementById('cakeCard');
+        card.classList.add('show');
+        card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      };
+    }, 1300);
+  };
+  paper.append(text, btn);
+  layer.append(fly, paper);
+  document.body.appendChild(layer);
+  env.style.visibility = 'hidden';
+  document.body.style.overflow = 'hidden';
+
+  const to = fly.getBoundingClientRect();
+  const dx = from.left + from.width / 2 - (to.left + to.width / 2);
+  const dy = from.top + from.height / 2 - (to.top + to.height / 2);
+  fly.animate([
+    { transform: `translate(${dx}px, ${dy}px) rotate(0) scale(1)` },
+    { transform: `translate(${dx * .4 - 50}px, ${dy * .4 - 90}px) rotate(-16deg) scale(.85)`, offset: .4 },
+    { transform: `translate(40px, -40px) rotate(12deg) scale(1.2)`, offset: .75 },
+    { transform: 'translate(0, 0) rotate(0) scale(1.1)' }
+  ], { duration: 1600, easing: 'ease-in-out', fill: 'forwards' }).onfinish = () => {
+    fly.classList.add('opened');
+    setTimeout(() => { fly.classList.add('gone'); paper.classList.add('show'); burstConfetti(60); }, 1000);
+  };
+}
+
+function closeLetter() {
+  const layer = document.querySelector('.fly-layer');
+  if (!layer) return;
+  layer.remove();
+  document.getElementById('envelope').style.visibility = '';
+  document.body.style.overflow = '';
 }
 
 /* =========================================================
@@ -3027,65 +3073,119 @@ function startFinale() {
   const letter = letterContent.split(/\n\s*\n/).map(clean).filter(Boolean).slice(1);
   const messages = letter.concat(wishes);
 
-  const GAP = 380, APPEAR = 2600, SWIRL = 3000, SGAP = 160;
+  const GAP = 380, APPEAR = 2600;
   const W = innerWidth, H = innerHeight;
   const bw = Math.min(310, W * .66);
-  const swirlStart = (messages.length - 1) * GAP + 1400;
-  const swirlEnd = (messages.length - 1) * SGAP + SWIRL;   // last message arrives here
+  const FINAL_LINE = '谢谢你出现在我的生命里❤️';
+  const split = t => window.Intl && Intl.Segmenter
+    ? Array.from(new Intl.Segmenter().segment(t), s => s.segment) : Array.from(t);
 
-  const orb = document.createElement('div');
-  orb.className = 'orb';
-  stage.appendChild(orb);
-
-  messages.forEach((text, i) => {
+  // one span per character, so each one can fly on its own
+  function addText(cls, text) {
     const el = document.createElement('div');
-    el.className = 'vortex-item msg';
+    el.className = 'vortex-item msg ' + cls;
+    split(text).forEach(c => {
+      if (!c.trim()) return el.append(c);
+      const s = document.createElement('span');
+      s.textContent = c;
+      el.append(s);
+    });
+    stage.append(el);
+    return el;
+  }
+  const tf = (x, y, sc) => 'translate(-50%,-50%) translate3d(' + x + 'px,' + y + 'px,0) scale(' + sc + ')';
+
+  // 1) her messages float in
+  const items = messages.map((text, i) => {
+    const el = addText('', text);
     el.style.width = bw + 'px';
-    el.textContent = text;
-    stage.insertBefore(el, orb);
-
-    // scatter on a golden-angle spiral so messages spread around the screen
-    const a = i * 2.39996;
-    const f = .3 + .7 * ((i * .618) % 1);
-    const x = Math.cos(a) * f * (W / 2 - bw / 2 - 8);
-    const y = Math.sin(a) * f * H * .36;
-    const tf = (px, py, deg, sc) =>
-      'translate(-50%,-50%) translate3d(' + px + 'px,' + py + 'px,0) rotate(' + deg + 'deg) scale(' + sc + ')';
-
-    // 1) float in slowly, then settle a little dimmer
+    const a = i * 2.39996, f = .3 + .7 * ((i * .618) % 1);
+    const x = Math.cos(a) * f * (W / 2 - bw / 2 - 8), y = Math.sin(a) * f * H * .36;
     el.animate([
-      { transform: tf(x, y + 28, 0, .96), opacity: 0, offset: 0, easing: 'cubic-bezier(.2,.7,.2,1)' },
-      { transform: tf(x, y, 0, 1), opacity: 1, offset: .35 },
-      { transform: tf(x, y - 8, 0, 1), opacity: 1, offset: .55, easing: 'ease-out' },
-      { transform: tf(x, y - 14, 0, 1), opacity: .45, offset: .8 },
-      { transform: tf(x, y - 14, 0, 1), opacity: .45, offset: 1 }
-    ], { duration: APPEAR, delay: i * GAP, easing: 'linear', fill: 'forwards' });
-
-    // 2) all of them swirl into the centre together
-    const x0 = x, y0 = y - 14, r0 = Math.hypot(x0, y0), a0 = Math.atan2(y0, x0);
-    const frames = [];
-    for (let n = 0; n <= 70; n++) {
-      const t = n / 70;
-      const u = t * t * (3 - 2 * t);
-      const pull = 1 - Math.pow(u, 1.4);
-      const ang = a0 + u * Math.PI * 3;
-      frames.push({
-        transform: tf(Math.cos(ang) * r0 * pull, Math.sin(ang) * r0 * pull, u * 540, 1 - .94 * u),
-        opacity: .45 * (1 - Math.max(0, (t - .6) / .4))
-      });
-    }
-    el.animate(frames, { duration: SWIRL, delay: swirlStart + i * SGAP, easing: 'linear', fill: 'forwards' });
+      { transform: tf(x, y + 28, .96), opacity: 0 },
+      { transform: tf(x, y, 1), opacity: 1, offset: .4 },
+      { transform: tf(x, y - 14, 1), opacity: .45 }
+    ], { duration: APPEAR, delay: i * GAP, fill: 'forwards' });
+    return el;
   });
 
-  // light grows while they swirl, then fills the screen and turns into night
-  orb.animate([
-    { transform: 'scale(.15)', opacity: 0, offset: 0 },
-    { transform: 'scale(.6)', opacity: .8, offset: .45 },
-    { transform: 'scale(1.5)', opacity: 1, offset: .8, easing: 'ease-in' },
-    { transform: 'scale(' + (Math.max(W, H) / 40) + ')', opacity: 1, offset: 1 }
-  ], { duration: swirlEnd + 900, delay: swirlStart, easing: 'ease-out', fill: 'forwards' });
+  // 2) then the last line, in the middle
+  const lastAt = (messages.length - 1) * GAP + APPEAR;
+  const last = addText('', FINAL_LINE);
+  last.style.width = bw + 'px';
+  items.forEach(el => el.animate([{ opacity: .45 }, { opacity: .1 }], { duration: 1200, delay: lastAt, fill: 'forwards' }));
+  last.animate([
+    { transform: tf(0, 30, .9), opacity: 0 },
+    { transform: tf(0, 0, 1), opacity: 1 }
+  ], { duration: 1800, delay: lastAt, easing: 'ease-out', fill: 'both' });
 
-  setTimeout(() => { if (run === finaleRun) fireworks(); }, swirlStart + swirlEnd + 800);
+  setTimeout(() => { if (run === finaleRun) charVortex(items.concat(last), run); }, lastAt + 4500);
+}
+
+/* 3) every character peels off, spirals into the middle, then explodes */
+function charVortex(els, run) {
+  const sky = document.getElementById('sky');
+  const cv = document.getElementById('fw');
+  const g = cv.getContext('2d');
+  const W = cv.width = innerWidth, H = cv.height = innerHeight;
+  const cx = W / 2, cy = H / 2;
+  const chars = [];
+  els.forEach((el, n) => el.querySelectorAll('span').forEach(s => {
+    const r = s.getBoundingClientRect();
+    const dx = r.left + r.width / 2 - cx, dy = r.top + r.height / 2 - cy;
+    const isLast = n === els.length - 1;
+    chars.push({ c: s.textContent, r: Math.hypot(dx, dy), a: Math.atan2(dy, dx),
+      size: parseFloat(getComputedStyle(s).fontSize), isLast });
+  }));
+  // keep the whole last line, sample the rest down to a light number
+  const MAX = 160;
+  const tail = chars.filter(p => p.isLast), rest = chars.filter(p => !p.isLast);
+  const skip = Math.max(1, rest.length / (MAX - tail.length));
+  const picked = [];
+  for (let i = 0; i < rest.length; i += skip) picked.push(rest[Math.floor(i)]);
+  chars.length = 0;
+  chars.push(...picked, ...tail);
+  const sprites = {};
+  chars.forEach(p => {
+    const key = p.c + p.size;
+    if (!sprites[key]) {
+      const s = sprites[key] = document.createElement('canvas');
+      s.width = s.height = Math.ceil(p.size * 1.6);
+      const c = s.getContext('2d');
+      c.font = '600 ' + p.size + "px 'Cormorant Garamond', serif";
+      c.textAlign = 'center'; c.textBaseline = 'middle';
+      c.fillStyle = '#fff3cf';
+      c.fillText(p.c, s.width / 2, s.height / 2);
+    }
+    p.img = sprites[key];
+  });
+  sky.classList.add('night', 'swirling');
+  document.getElementById('vortex').style.display = 'none';
+
+  const STEP = Math.min(40, 4500 / chars.length), FLY = 3200;
+  const END = (chars.length - 1) * STEP + FLY;
+  const t0 = performance.now();
+
+  function frame(now) {
+    if (run !== finaleRun) return;
+    const t = now - t0;
+    g.globalCompositeOperation = 'source-over';
+    g.fillStyle = 'rgba(7,11,29,.35)';
+    g.fillRect(0, 0, W, H);
+    chars.forEach((p, i) => {
+      const u = Math.max(0, Math.min(1, (t - i * STEP) / FLY));
+      const e = u * u * (3 - 2 * u);
+      // stays a ring near the centre until the explosion
+      const rad = p.r * (1 - e) + (14 + (i % 9) * 5) * e;
+      const ang = p.a + e * Math.PI * 4 + Math.max(0, t - i * STEP - FLY) * .006;
+      const d = p.img.width * (1 - .35 * e);
+      g.drawImage(p.img, cx + Math.cos(ang) * rad - d / 2, cy + Math.sin(ang) * rad - d / 2, d, d);
+    });
+    if (t < END + 500) return requestAnimationFrame(frame);
+    sky.classList.remove('swirling');
+    fireworks();
+  }
+  requestAnimationFrame(frame);
 }
 
 /* reset everything without reloading, so the music keeps playing */
@@ -3099,7 +3199,7 @@ function backToStart() {
   stage.getAnimations().forEach(x => x.cancel());
   stage.innerHTML = '';
   stage.style.display = 'none';
-  $('sky').classList.remove('show', 'night');
+  $('sky').classList.remove('show', 'night', 'swirling');
   $('fw').getContext('2d').clearRect(0, 0, $('fw').width, $('fw').height);
   document.body.style.overflow = '';
   $('main').style.visibility = '';
@@ -3108,15 +3208,12 @@ function backToStart() {
   $('popup').classList.remove('show');
 
   treeFound.clear(); treeDone = false;
+  resetCake();
   drop('.ornament, .tree-star', 'collected');
   document.querySelectorAll('.tree-light').forEach(el => el.remove());
   drop('#tree', 'lit'); drop('#treeGlow', 'on');
   updateTreeProgress();
 
-  foundWishes.clear(); starsDone = false;
-  drop('.wish-star', 'found', 'merging');
-  drop('#megaFlash', 'go'); drop('#megaStar, #starSecret', 'show');
-  $('progressText').textContent = '0 / 8 WISHES DISCOVERED';
 
   clearTimeout(typeTimer);
   typingStarted = false; typingDone = false; typeIndex = 0; typeSpeed = 1;
@@ -3134,6 +3231,7 @@ function backToStart() {
 
   $('main').classList.remove('active');
   $('intro').style.display = '';
+  resetLock();
   window.scrollTo(0, 0);
   letterObserver.disconnect();
   letterObserver.observe($('letterSection'));
@@ -3153,6 +3251,8 @@ function fireworks() {
   sky.classList.add('night');
 
   function burst(x, y, n, power) {
+    n = Math.round(n * (small ? .45 : .7));
+    if (parts.length > (small ? 700 : 1600)) return;
     const c1 = pick(), c2 = pick();
     for (let i = 0; i < n; i++) {
       const a = Math.random() * Math.PI * 2;
