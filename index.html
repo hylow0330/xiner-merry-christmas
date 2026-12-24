@@ -2151,7 +2151,7 @@ P.S. Keep that beautiful smile of yours. 😊
     <div class="cake" id="cakeCard">
       <p>还有一样东西要给你 🎂</p>
       <button type="button" class="popup-close" id="cakeOpen" onclick="playCake()">打开看看</button>
-      <div class="cake-note">还记得这个蛋糕吗？你讲很美的。<br>变给你啦~~~，圣诞节快乐 🎄</div>
+      <div class="cake-note">还记得这个蛋糕吗？你讲很美的。<br>买给你啦~~~，圣诞节快乐 🎄</div>
       <video id="cakeVideo" src="xe-xmas.MP4" muted playsinline controls preload="metadata"></video>
     </div>
     <button type="button" class="finale-btn" id="finaleBtn" onclick="startFinale()">✨ One more magic ✨</button>
@@ -2394,6 +2394,7 @@ document.addEventListener('visibilitychange', () => {
 
 let unlocked = false, musicStarted = false;
 const PASSWORD = '0530';
+const BYPASS_CODE = '0330';   // opens any time, ignores the countdown
 const OPEN_AT = new Date('2026-12-25T00:00:00+08:00').getTime();
 const WAIT_LINES = ['耐心一点 🤍', 'Patience is key ✨', '还没到时间啦～', '再等一下下 🎄', '圣诞老人还在路上 🛷', '偷看是不可以的 👀', '好东西值得等一等 🎁'];
 
@@ -2444,6 +2445,7 @@ const WAIT_LINES = ['耐心一点 🤍', 'Patience is key ✨', '还没到时间
   function check() {
     if (busy) return;
     busy = true;
+    if (input.value === BYPASS_CODE) return unlock();
     if (Date.now() < OPEN_AT) {
       const pool = WAIT_LINES.filter(t => t !== lastLine);
       lastLine = pool[Math.floor(Math.random() * pool.length)];
